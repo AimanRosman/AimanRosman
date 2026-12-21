@@ -4,11 +4,11 @@ This profile adapts the actual SVG templates and single-picture README from
 [Andrew6rant/Andrew6rant](https://github.com/Andrew6rant/Andrew6rant), revision
 `e059bd772121adab3f2a8c7c49d75303d8f39164`.
 
-The template dimensions, styles, typography, dot leaders, and row positions are
-retained. The portrait is character art derived directly from the photograph
-supplied by Aiman Rosman. Personal fields were supplied by Aiman or read from
-his public portfolio on 22 October 2026. Age is the supplied value; no birth
-date is inferred. The SVGs in `templates/` retain the upstream structure, with
+The template retains the original dimensions, styles, typography and dot
+leaders. The profile rows have been compacted to omit the uptime field.
+The portrait is character art derived directly from the photograph supplied
+by Aiman Rosman. Personal fields were supplied by Aiman or read from his
+public portfolio on 22 October 2026. The SVGs in `templates/` retain the upstream structure, with
 the original portrait and personal values cleared before personalization.
 
 The public-only updater is an adaptation for this profile, using the built-in

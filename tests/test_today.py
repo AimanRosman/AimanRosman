@@ -46,7 +46,7 @@ class ActualTemplateTests(unittest.TestCase):
                     self.assertLessEqual(float(line.attrib['x']) + float(line.attrib['textLength']), 375)
                 self.assertEqual(rows.attrib, original.findall(NS + 'text')[1].attrib)
                 y_values = {element.attrib.get('y') for element in rows}
-                self.assertTrue({'30', '50', '70', '90', '110', '130', '170', '190', '210', '250', '270', '310', '330', '350', '370', '390', '450', '470', '490', '510'}.issubset(y_values))
+                self.assertTrue({'30', '50', '70', '90', '110', '150', '170', '190', '230', '250', '310', '330', '350', '370', '390', '450', '470', '490', '510'}.issubset(y_values))
 
     def test_only_supplied_identity_and_actual_portrait_reach_the_output(self):
         portrait = json.loads((PROJECT / 'assets/portrait-ascii.json').read_text(encoding='utf-8'))
@@ -54,11 +54,22 @@ class ActualTemplateTests(unittest.TestCase):
         for theme in ('light', 'dark'):
             root = ET.fromstring(today.render_svg(snapshot(), theme))
             content = ''.join(root.itertext())
-            for expected in ('aiman@rosman', '23 years', profile['role'], 'Mandarin, English, Malay'):
+            for expected in ('aiman@rosman', profile['role'], 'Mandarin, English, Malay'):
                 self.assertIn(expected, content)
             for stale in ('Andrew Grant', 'andrew@grant', 'TTM Technologies', 'Minecraft Modding', 'CAMERA INPUT', 'PUBLIC / AI + IOT'):
                 self.assertNotIn(stale, content)
             self.assertEqual([element.text for element in root.findall(NS + 'text')[0]], portrait[theme + '_rows'])
+
+    def test_profile_does_not_publish_age(self):
+        profile = json.loads((PROJECT / 'assets/profile.json').read_text(encoding='utf-8'))
+        self.assertNotIn('age', profile)
+        for theme in ('light', 'dark'):
+            with self.subTest(theme=theme):
+                # A stale input must never restore the removed field.
+                card = today.render_svg(snapshot(), theme, profile={**profile, 'age': 'private-value'})
+                self.assertNotIn('private-value', card)
+                self.assertNotIn('Uptime', card)
+                self.assertNotRegex(card, r'\b\d+ years\b')
 
     def test_requested_full_title_and_versioned_editors_fit_the_existing_card(self):
         title = 'Artificial Intelligence & Internet of Things Manager'

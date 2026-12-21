@@ -105,13 +105,13 @@ def render_svg(data, theme, profile=None, portrait=None):
         item.tail = '\n'
 
     for y, label, key in (
-        (50, 'OS', 'os'), (70, 'Uptime', 'age'), (90, 'Host', 'host'),
-        (110, 'Kernel', 'role'), (130, 'IDE', 'ide'),
-        (170, 'Languages.Programming', 'programming'),
-        (190, 'Languages.Computer', 'computer_languages'),
-        (210, 'Languages.Real', 'spoken_languages'),
-        (250, 'Hobbies.Software', 'software_hobbies'),
-        (270, 'Hobbies.Other', 'hardware_hobbies'),
+        (50, 'OS', 'os'), (70, 'Host', 'host'),
+        (90, 'Kernel', 'role'), (110, 'IDE', 'ide'),
+        (150, 'Languages.Programming', 'programming'),
+        (170, 'Languages.Computer', 'computer_languages'),
+        (190, 'Languages.Real', 'spoken_languages'),
+        (230, 'Hobbies.Software', 'software_hobbies'),
+        (250, 'Hobbies.Other', 'hardware_hobbies'),
         (330, 'Website.Personal', 'portfolio'),
         (350, 'GitHub', 'github'), (370, 'Location', 'location'),
         (390, 'LinkedIn', 'linkedin'),
